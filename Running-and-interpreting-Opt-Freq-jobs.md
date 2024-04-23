@@ -14,12 +14,9 @@ Draw or import a molecule.
 
 Avo2 uses a fairly straightforward click and drag drawing tool. You can ask it to guess at the bond order and hydrogens, or add them manually. The manipulation tool is used to prod your molecule into shape. The navigation tool can translate and rotate the molecule in space. 
 
-![An image of the Avogradro2 draw tool in toolbar](https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png =250x250)
+![[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png | width = 500px ]]
 
-
-<img src="(https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png" width="250">
-
-![A 3-D ball and stick model of s-Nicotine](https://github.com/samuelpsmith/DFT-workshop/blob/main/media/s_nic.png =250x250)
+![[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/s_nic.png | width = 500px ]]
 
 You should pay attention to bond order, structure, and chirality. It’s a real bummer to come back to a job to find that you drew the molecule wrong. After drawing your molecule, it can be a good idea to use a basic force field  program to optimize your molecule for your initial ‘best-guess’ geometry. Here, we use one that is included in Avo2. On some systems Avo2 does not install these tools by default, and you must install them as add-ons. 
 
@@ -46,7 +43,7 @@ Save your input file, or copy from the text field and paste into a file directly
 
 # 2. Submitting a Job on CARC.
 
-## Sample Scripts 
+## Simple sample script
 
 To submit a job on CARC you need a .sh file, which is a script that tells the compute node what to do, and a .gjf file, which is an input file that tells Gaussian what to do.
 
@@ -108,6 +105,8 @@ Once you have a proper .sh and .gjf file, use the Sbatch command “sbatch file_
 
 I will quickly discuss additional options for the .sh script before explaining interpreting the results of your jobs. 
 
+## Advanced Sample Script
+
 Here is a more advanced script that is used to run parallel jobs. It also has some quality of life improvements, like using variables so that I don’t have to retype the name of the file again and again. 
 
 ```bash
@@ -133,14 +132,12 @@ Here is a more advanced script that is used to run parallel jobs. It also has so
 WRKDIR=$(pwd)
 echo "Working directory: $WRKDIR"
 
-
 # Copy the checkpoint file to the scratch directory, if one exists.
 cd $GAUSS_SCRDIR
 echo "GAUSS_SCRDIR: $GAUSS_SCRDIR"
 if [ -f ${WRKDIR}/${SLURM_JOB_NAME}.chk ]; then
 cp ${WRKDIR}/${SLURM_JOB_NAME}.chk .
 fi
-
 
 module load gaussian/g16
 # To make linda print verbose messages
@@ -189,14 +186,35 @@ exit $g_exit_status
 
 ```
 
-
-
-
 In this case, the green stuff is still the same idea, but we request multiple nodes, and all the cpus per node. Some fancy scripting is used to get Gaussian and Linda, the parallelization program, to talk right with SLURM, the scheduling program.
 
 Some scripting copies files that we need for restarting jobs into the scratch directory where our jobs files live during the calculation. Finally, we can automatically create interpretable fchk files for use with a program like Avo2. This brings us to…
 
-3. Interpreting the output of a Job.
+# 3. Checking on Running Jobs
+
+There are number of tools to check on the efficiency of your jobs. While a job is running, you can run the 'squeue' command to monitor it.
+
+```
+squeue
+```
+
+You will see all jobs running on the cluster, so let's narrow it down to just the ones that you are running.
+
+```
+squeue --me
+```
+
+This gives a couple of nodes where the job is running- in this case, wheeler001. Let's ssh into the node and use 'htop' to get a preliminary idea of how our jobs are running. 
+
+```
+ssh wheeler001
+``` 
+
+```
+htop
+```
+
+# 4. Interpreting the output of a Job.
 
 The first step to interpreting the output of a job is to make sure that it is completed. Open the log file in a text editor and scroll to the bottom, or use the command “tail file_name.log” to print the last few lines to the terminal. 
 
@@ -229,7 +247,17 @@ You can run additional jobs to get more information out of this job (POP) or con
 Some of this information can be more easily visualized by opening the .log file in Avo2. Copy it to your computer however you see fit. 
 
 To get the isodensity surfaces, the pictures that everyone likes to see, you will need a formatted check file, a .fchk file. To do this, use the formchk command.  First, load Gaussian 16 via
-“module load gaussian/g16” then use “formchk file_name.chk new_file_name.fchk” or leave off the second entry if you want the .fchk file to have the same name as the .chk file.
+
+```
+module load gaussian/g16 
+```
+then use 
+
+```
+formchk file_name.chk new_file_name.fchk
+```
+
+Or leave off the second entry if you want the .fchk file to have the same name as the .chk file.
 Ok, more updates to come. 
 
 Best,
