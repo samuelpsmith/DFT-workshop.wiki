@@ -41,9 +41,9 @@ Choose a basis set. A trade-off between computational cost and accuracy. The bas
 
 Save your input file, or copy from the text field and paste into a file directly. You should now have a .gjf or .com file, which can be transferred to CARC via the method of your choice. If you use VScode, you should be able to drag-and-drop into the file explorer. The suffix .gjf and .com are equivalent, but I prefer .gjf because I like that it stands for Gaussian Job File and is not confusable with a website.
 
-# 2. Submitting a Job on CARC.
+## 2. Submitting a Job on CARC.
 
-## Simple sample script
+### Simple sample script
 
 To submit a job on CARC you need a .sh file, which is a script that tells the compute node what to do, and a .gjf file, which is an input file that tells Gaussian what to do.
 
@@ -99,13 +99,13 @@ The top stuff, in green, tells the SLURM scheduler details about the kinds of re
 Clearly, this code needs to be modified to point to the right inputs and outputs each time.
 Additionally, we never request the full 48 hours, because Gaussian behaves poorly when canceled by the time limit. We give a small buffer so that the output can be saved if we need to restart the job from a checkpoint file later. 
 
-## Submitting the Script 
+### Submitting the Script 
 
 Once you have a proper .sh and .gjf file, use the Sbatch command “sbatch file_name.sh” to submit the .sh file to the SLURM scheduler to execute your code!! You can use the “squeue –me” command to see how your job is doing. Is it waiting for resources? Is it running? Most likely, it will submit and complete quickly, if you chose a small molecule and reasonable level of theory. 
 
 I will quickly discuss additional options for the .sh script before explaining interpreting the results of your jobs. 
 
-## Advanced Sample Script
+### Advanced Sample Script
 
 Here is a more advanced script that is used to run parallel jobs. It also has some quality of life improvements, like using variables so that I don’t have to retype the name of the file again and again. 
 
@@ -190,7 +190,7 @@ In this case, the green stuff is still the same idea, but we request multiple no
 
 Some scripting copies files that we need for restarting jobs into the scratch directory where our jobs files live during the calculation. Finally, we can automatically create interpretable fchk files for use with a program like Avo2. This brings us to…
 
-# 3. Checking on Running Jobs
+## 3. Checking on Running Jobs
 
 There are number of tools to check on the efficiency of your jobs. While a job is running, you can run the 'squeue' command to monitor it.
 
@@ -214,7 +214,7 @@ ssh wheeler001
 htop
 ```
 
-# 4. Interpreting the output of a Job.
+## 4. Interpreting the output of a Job.
 
 The first step to interpreting the output of a job is to make sure that it is completed. Open the log file in a text editor and scroll to the bottom, or use the command “tail file_name.log” to print the last few lines to the terminal. 
 
