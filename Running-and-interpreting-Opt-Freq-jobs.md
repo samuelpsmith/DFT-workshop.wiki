@@ -14,6 +14,13 @@ Draw or import a molecule.
 
 Avo2 uses a fairly straightforward click and drag drawing tool. You can ask it to guess at the bond order and hydrogens, or add them manually. The manipulation tool is used to prod your molecule into shape. The navigation tool can translate and rotate the molecule in space. 
 
+![An image of the Avogradro2 draw tool in toolbar](https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png =250x250)
+
+
+<img src="(https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png" width="250">
+
+![A 3-D ball and stick model of s-Nicotine](https://github.com/samuelpsmith/DFT-workshop/blob/main/media/s_nic.png =250x250)
+
 You should pay attention to bond order, structure, and chirality. It’s a real bummer to come back to a job to find that you drew the molecule wrong. After drawing your molecule, it can be a good idea to use a basic force field  program to optimize your molecule for your initial ‘best-guess’ geometry. Here, we use one that is included in Avo2. On some systems Avo2 does not install these tools by default, and you must install them as add-ons. 
 
 ### Import:
@@ -37,7 +44,9 @@ Choose a basis set. A trade-off between computational cost and accuracy. The bas
 
 Save your input file, or copy from the text field and paste into a file directly. You should now have a .gjf or .com file, which can be transferred to CARC via the method of your choice. If you use VScode, you should be able to drag-and-drop into the file explorer. The suffix .gjf and .com are equivalent, but I prefer .gjf because I like that it stands for Gaussian Job File and is not confusable with a website.
 
-2. Submitting a Job on CARC.
+# 2. Submitting a Job on CARC.
+
+## Sample Scripts 
 
 To submit a job on CARC you need a .sh file, which is a script that tells the compute node what to do, and a .gjf file, which is an input file that tells Gaussian what to do.
 
@@ -91,7 +100,9 @@ echo "job_end:$jobend"
 The top stuff, in green, tells the SLURM scheduler details about the kinds of resources we need. It will put us in the queue depending on when those resources are available. The main body of the script begins by loading a module, which is a collection of software and their dependencies. We specify paths to input and output files and use the g16 command to run Gaussian16 on our input file and write output to our output file. To help understand how long this takes, we print information about the job start and end time. 
 
 Clearly, this code needs to be modified to point to the right inputs and outputs each time.
-Additionally, we never request the full 48 hours, because Gaussian behaves poorly when canceled by the time limit. We give a small buffer so that the output can be saved if we need to restart the job from a checkpoint. 
+Additionally, we never request the full 48 hours, because Gaussian behaves poorly when canceled by the time limit. We give a small buffer so that the output can be saved if we need to restart the job from a checkpoint file later. 
+
+## Submitting the Script 
 
 Once you have a proper .sh and .gjf file, use the Sbatch command “sbatch file_name.sh” to submit the .sh file to the SLURM scheduler to execute your code!! You can use the “squeue –me” command to see how your job is doing. Is it waiting for resources? Is it running? Most likely, it will submit and complete quickly, if you chose a small molecule and reasonable level of theory. 
 
