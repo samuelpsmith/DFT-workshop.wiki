@@ -14,9 +14,9 @@ Draw or import a molecule.
 
 Avo2 uses a fairly straightforward click and drag drawing tool. You can ask it to guess at the bond order and hydrogens, or add them manually. The manipulation tool is used to prod your molecule into shape. The navigation tool can translate and rotate the molecule in space. 
 
-![[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png | width = 500px ]]
+[[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/Avo_draw.png | width = 500px ]]
 
-![[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/s_nic.png | width = 500px ]]
+[[ https://github.com/samuelpsmith/DFT-workshop/blob/main/media/s_nic.png | width = 500px ]]
 
 You should pay attention to bond order, structure, and chirality. It’s a real bummer to come back to a job to find that you drew the molecule wrong. After drawing your molecule, it can be a good idea to use a basic force field  program to optimize your molecule for your initial ‘best-guess’ geometry. Here, we use one that is included in Avo2. On some systems Avo2 does not install these tools by default, and you must install them as add-ons. 
 
