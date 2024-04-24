@@ -120,78 +120,73 @@ Here is a more advanced script that is used to run parallel jobs. It also has so
 
 ```bash
 #!/bin/bash
+
+## Multi-Node Gaussian Script
+# 
 #
-#SBATCH --job-name=FePyr3EtM06L_09-20-23_1
-#SBATCH --output=%x.txt
+#SBATCH --job-name=example_name
+#SBATCH --output=example_name.txt
 #
-## Slurm script for multi-node (multicore) Gaussian calculation.
-# Max cores (ntasks) that can be requested per node:
-# Xena, 16; Wheeler, 8; Hopper, 32.
-# the normal partition is called general on Hopper.
-# Make sure that the # processors requested matches the number
-# specified in the Gaussian .com input file invoked below.
+
+## NODES AND CPUs
+# Here, we request multiple nodes with ntasks-per-node=1. This runs one instance of Gaussian per node, and then allocates cpus-per-task to that instance.
+# I believe this to be the most efficient parallelization scheme for Gaussian jobs. 
+# In single-node Gaussian, usually cpus per task can usually be handled intelligently by Guassian even if we only pass ntasks (not ntasks-per-node),
+# but we seem to need to be explicit in multi-node jobs.
 #
+
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=32
-#SBATCH --time=04:45:00
-#SBATCH --mail-user=ssmith43@unm.edu
-#SBATCH --mail-type=ALL
+#SBATCH --time=15:45:00
 #SBATCH --partition=general
+#SBATCH --mail-user=ssmith43@unm.edu
+#SBATCH --mem=60Gb
+#SBATCH --mail-type=ALL
+#
+
+### 3. BATCH SCRIPT
+# The following script submits a job given the information above. It is commented line by line for clarity. 
+
+# Store current working directory (the submit directory) for later use & print for log and debug purposes.
 WRKDIR=$(pwd)
 echo "Working directory: $WRKDIR"
 
-# Copy the checkpoint file to the scratch directory, if one exists.
-cd $GAUSS_SCRDIR
-echo "GAUSS_SCRDIR: $GAUSS_SCRDIR"
-if [ -f ${WRKDIR}/${SLURM_JOB_NAME}.chk ]; then
-cp ${WRKDIR}/${SLURM_JOB_NAME}.chk .
-fi
-
+# Load Gaussian and its dependencies
 module load gaussian/g16
-# To make linda print verbose messages
-export GAUSS_LFLAGS="-v"
 
+# Make linda print verbose messages - mostly of interest to the CARC folks. 
+export GAUSS_LFLAGS="-v"
 
 # Reformat the SLURM provided list of compute nodes to a format Gaussian can understand
 # i.e. remove duplicates and replace newlines with commas
 export GAUSS_WDEF=$(cat $CARC_NODEFILE | uniq | sed -z 's/\n/,/g;s/,$/\n/')
 
-
-# Tell Linda to use as many nodes as requested by the user
+# Tell Linda to use as many nodes as requested by the user & report.
 export GAUSS_PDEF=$SLURM_CPUS_PER_TASK
 echo "Parallelizing $GAUSS_PDEF processes across $GAUSS_WDEF nodes."
 
-
-# Set the memory Gaussian variable
-#export GAUSS_MDEF=4GB
-
-
-# Set the input and output file names
+# Set the input and output file names from the job name. Job name cannot contain certain prohibited characters. 
 INPUT_FILE=$SLURM_SUBMIT_DIR/${SLURM_JOB_NAME}.gjf
 OUTPUT_FILE=$SLURM_SUBMIT_DIR/${SLURM_JOB_NAME}.log
 
-
-# Run Gaussian
+# Run Gaussian & report exit status.
 jobstart=$(date)
 g16 $INPUT_FILE $OUTPUT_FILE
 g_exit_status=$?
 
-
-# Copy the checkpoint file back to the submit directory
-if [ -f ${SLURM_JOB_NAME}.chk ]; then
-cp ${SLURM_JOB_NAME}.chk ${WRKDIR}
+# Formcheck the checkpoint file to a readable .fchk file. 
 formchk -3 ${WRKDIR}/${SLURM_JOB_NAME}.chk ${WRKDIR}/${SLURM_JOB_NAME}.fchk
-fi
 
-
-# Print job info
+# Print job info at the end of the .txt output file. Job start and job end are crucial for multi-node jobs, in which case Gaussian cannot estimate walltime correctly. 
 jobend=$(date)
 echo ${SLURM_JOB_NAME}
 echo "job_start:$jobstart"
 echo "job_end:$jobend"
 echo "job_exit_status:$g_exit_status"
 exit $g_exit_status
+
+
 
 ```
 
