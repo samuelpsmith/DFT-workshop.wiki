@@ -214,7 +214,6 @@ squeue --me
 ```
 Is your job waiting for resources? Is it running? Most likely, it will submit and complete quickly, if you chose a small molecule and reasonable level of theory. If your job is waiting for resources, it could be that you requested more resources than are available on the cluster [(CARC Resource Limits)](https://github.com/UNM-CARC/webinfo/blob/main/resource_limits.md ), or you could have violated the Quality of Service (QOS) limits, a less well documented per-user limit that you can find by running `qgrok` on the cluster of your choice. You may need to resubmit this with fewer requested resources. 
 
-
 `squeue` gave you a couple of nodes where the job is running- in this case, wheeler001. Let's `ssh` into the node and use `htop` to get a preliminary idea of how our jobs are running. 
 
 ```
@@ -224,6 +223,10 @@ ssh wheeler001
 ```
 htop
 ```
+
+Sometimes htop doesn't give you an accurate measure of your memory or CPU efficiency, or you want to read a report after the job has run. In that case, use `seff jobid` to read a report about the usage. 
+
+Read more about monitoring a job at [this site maintained by the Other NM University](https://hpc.nmsu.edu/discovery/slurm/job-management/)
 
 ## 4. Interpreting the output of a Job.
 
@@ -286,4 +289,12 @@ I have summarized a few common errors that you might run into below:
 
 
 
+## 6. Respecting Gaussian's Intellectual Property and Avoiding 'Banned by Gaussian'
+
+There are certain things that you may not do with Gaussian and remain a licensed user. 
+
+* You may not use Gaussian if you are developing a competing program. 
+* You may not release certain performance metrics about Gaussian as compared to other software packages. 
+
+For more information, you may read this [nature article](https://www.nature.com/articles/429231a), the [archived anonymous complaint](https://web.archive.org/web/20180810083536/http://bannedbygaussian.org/), and [Gaussian's reply. ](https://gaussian.com/silly/)
 
