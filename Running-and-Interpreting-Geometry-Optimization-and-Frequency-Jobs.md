@@ -92,11 +92,25 @@ echo "job_end:$jobend"
 The top stuff, in green, tells the SLURM scheduler details about the kinds of resources we need. It will put us in the queue depending on when those resources are available. The main body of the script begins by loading a module, which is a collection of software and their dependencies. We specify paths to input and output files and use the g16 command to run Gaussian16 on our input file and write output to our output file. To help understand how long this takes, we print information about the job start and end time. 
 
 Clearly, this code needs to be modified to point to the right inputs and outputs each time.
+
+You can clone this repo into a folder on your CARC directory by using the command:
+
+```bash
+git clone https://github.com/samuelpsmith/DFT-workshop.git
+```
+
+Now you have a copy of all my example files that you can edit locally and modify for your use. 
+
 Additionally, we never request the full 48 hours, because Gaussian behaves poorly when canceled by the time limit. We give a small buffer so that the output can be saved if we need to restart the job from a checkpoint file later. 
 
 ### Submitting the Script 
 
-Once you have a proper .sh and .gjf file, use the Sbatch command “sbatch file_name.sh” to submit the .sh file to the SLURM scheduler to execute your code!!  
+Once you have a proper .sh and .gjf file, use the Sbatch command 
+```bash
+sbatch file_name.sh
+```
+
+to submit the .sh file to the SLURM scheduler to execute your code!!  
 
 I will quickly discuss additional options for the .sh script before explaining how to check on running jobs and how to interpret the results of your jobs. 
 
