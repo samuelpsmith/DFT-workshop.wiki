@@ -1,4 +1,5 @@
 Welcome to the DFT-workshop wiki!
 
-1. Running and interpreting OPT+Freq jobs. 
-2. Troubleshooting
+Start here:
+
+1. [Running and Interpreting Gaussian Jobs](https://github.com/samuelpsmith/DFT-workshop/wiki/Running-and-Interpreting-Geometry-Optimization-and-Frequency-Jobs)
