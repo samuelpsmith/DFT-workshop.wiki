@@ -75,8 +75,8 @@ Here is a simple example of a single node job for Hopper.
 module load gaussian/g16
 
 
-INPUT_FILE=$SLURM_SUBMIT_DIR/FredinPdTPFPP_5.22.2023_1.gjf
-OUTPUT_FILE=$SLURM_SUBMIT_DIR/FredinPdTPFPP_5.22.2023_1.log
+INPUT_FILE=$SLURM_SUBMIT_DIR/exampple_name.gjf
+OUTPUT_FILE=$SLURM_SUBMIT_DIR/example_name.log
 
 
 jobstart=$(date)
