@@ -49,8 +49,8 @@ Here is a simple example of a single node job for Hopper.
 
 #!/bin/bash
 #
-#SBATCH --job-name=FredinPdTPFPP_5.22.2023_1.sh
-#SBATCH --output=FredinPdTPFPP_5.22.2023_1.txt
+#SBATCH --job-name=example_name.sh
+#SBATCH --output=example_name.txt
 #
 
 ## Slurm script for single-node (multicore) Gaussian calculation.
@@ -68,7 +68,7 @@ Here is a simple example of a single node job for Hopper.
 #SBATCH --ntasks=32
 #SBATCH --time=47:45:00
 #SBATCH --partition=general
-#SBATCH --mail-user=ssmith43@unm.edu
+#SBATCH --mail-user=user@unm.edu
 #SBATCH --mail-type=ALL
 
 
@@ -140,7 +140,7 @@ Here is a more advanced script that is used to run parallel jobs. It also has so
 #SBATCH --cpus-per-task=32
 #SBATCH --time=15:45:00
 #SBATCH --partition=general
-#SBATCH --mail-user=ssmith43@unm.edu
+#SBATCH --mail-user=user@unm.edu
 #SBATCH --mem=60Gb
 #SBATCH --mail-type=ALL
 #
